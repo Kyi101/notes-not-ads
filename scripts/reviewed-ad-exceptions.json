@@ -5,7 +5,6 @@
       "resourceTypes": null,
       "initiatorDomains": [
         "accuweather.com",
-        "blastingnews.com",
         "bloomberg.com",
         "chelseafc.com",
         "chromatographyonline.com",
@@ -188,7 +187,6 @@
         "downdetector.tw",
         "downdetector.web.tr",
         "epaper.timesgroup.com",
-        "farfeshplus.com",
         "k2radio.com",
         "koel.com",
         "kowb1290.com",
@@ -216,8 +214,7 @@
         "battlecats-db.com",
         "game.anymanager.io",
         "games.wkb.jp",
-        "sudokugame.org",
-        "ycp.synk-casualgames.com"
+        "sudokugame.org"
       ]
     },
     {
@@ -227,8 +224,7 @@
       ],
       "initiatorDomains": [
         "game.anymanager.io",
-        "sudokugame.org",
-        "ycp.synk-casualgames.com"
+        "sudokugame.org"
       ]
     },
     {

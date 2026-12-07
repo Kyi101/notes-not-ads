@@ -44,7 +44,6 @@
     "###Ad-Container",
     "###Ad-Content",
     "###Ad-Top",
-    "###AdBanner",
     "###AdBar",
     "###AdBigBox",
     "###AdBillboard",
@@ -1106,7 +1105,6 @@
     "###adb_bottom",
     "###adbackground",
     "###adbanner-container",
-    "###adbanner1",
     "###adbannerbox",
     "###adbannerdiv",
     "###adbannerleft",
@@ -1119,9 +1117,6 @@
     "###adblock-big",
     "###adblock-leaderboard",
     "###adblock-small",
-    "###adblock1",
-    "###adblock2",
-    "###adblock4",
     "###adblockbottom",
     "###adbn",
     "###adbnr",
@@ -1461,7 +1456,6 @@
     "###ads_wrapper",
     "###adsbot",
     "###adsbottom",
-    "###adsbox",
     "###adsbox-left",
     "###adsbox-right",
     "###adscenter",
@@ -4729,7 +4723,6 @@
     "##.ad-banner-2",
     "##.ad-banner-250x600",
     "##.ad-banner-300",
-    "##.ad-banner-300x250",
     "##.ad-banner-5",
     "##.ad-banner-6",
     "##.ad-banner-728x90",
@@ -5031,7 +5024,14 @@
     "##.ad-heading",
     "##.ad-height-250",
     "##.ad-height-280",
-    "##.ad-height-600"
+    "##.ad-height-600",
+    "##.ad-here",
+    "##.ad-hero",
+    "##.ad-hide-mobile",
+    "##.ad-hideable",
+    "##.ad-hint",
+    "##.ad-hldr-tmc",
+    "##.ad-ho"
   ].join("\n");
 
   const UNSUPPORTED_OPERATORS = ["#?#", "#$#", "#%#", "##^", "#@?#"];
