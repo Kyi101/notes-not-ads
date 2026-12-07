@@ -59,7 +59,12 @@ tenants. YouTube keeps a dedicated, purpose-built pruning layer instead.
 
 Creative tools ElevenLabs, Krea, Runway (`runwayml.com` and `runway.com`),
 Suno and Descript also get no generic replacements. GDBrowser's game profiles
-and icon editor are protected after an icon-kit false-positive report. These
+and icon editor are protected after an icon-kit false-positive report. Certum's
+certificate manager (`certmanager.certum.pl`) is protected too, as are
+Instagram's ad tools (`instagram.com/ad_tools`) and Ads Manager pages on
+`facebook.com`, while both feeds keep their cards. The same applies to the
+seller, creator and ad-research consoles of the other large platforms, to
+ad-tech vendors' own dashboards, and to `/wp-admin` on any site. These
 exclusions retain network blocking and include each named site's subdomains.
 
 On other sites, native buttons, ARIA controls, toolbars and editable regions

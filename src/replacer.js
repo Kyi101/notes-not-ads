@@ -14,6 +14,7 @@ function replaceCandidate(element) {
   const collapseOversizedCosmetic = canCollapseOversizedDomainCosmetic(element, rect);
 
   ensureReplacementRootStyles(slot);
+  rememberSlotDisplay(slot);
   slot.dataset.attentionRedirectorReplaced = "true";
   slot.dataset.attentionRedirectorWidth = String(Math.round(rect.width));
   slot.dataset.attentionRedirectorHeight = String(Math.round(rect.height));
@@ -107,7 +108,7 @@ function renderReplacementSlot(slot) {
     return;
   }
 
-  slot.style.removeProperty("display");
+  restoreSlotDisplay(slot);
   slot.style.removeProperty("visibility");
   slot.style.removeProperty("pointer-events");
 
@@ -121,6 +122,7 @@ function renderReplacementSlot(slot) {
   }
 
   slot.dataset.attentionRedirectorPresentation = "ambient";
+  giveInlineSlotABox(slot, rect);
   const card = buildCard(createCardModel(slot), rect, slot);
   removeReplacementCards(slot);
   if (preservesSiteChildren) {
@@ -144,9 +146,52 @@ function hideReplacementSlot(slot, { collapse = false } = {}) {
     return;
   }
 
-  slot.style.removeProperty("display");
+  restoreSlotDisplay(slot);
   slot.style.setProperty("visibility", "hidden", "important");
   slot.style.setProperty("pointer-events", "none", "important");
+}
+
+// The slot's inline display is not ours to delete. The standard AdSense snippet
+// is `<ins class="adsbygoogle" style="display:block">`, and <ins> is inline
+// without it: width, height and min-height stop applying, the slot measures
+// 0x0, and the card shrinks to its own padding with the note set zero wide —
+// a grey stub holding only the close button. Undoing our own hiding therefore
+// means putting back what the site wrote, not clearing the property.
+function rememberSlotDisplay(slot) {
+  if (slot.dataset.attentionRedirectorDisplay !== undefined) {
+    return;
+  }
+
+  const value = slot.style.getPropertyValue("display");
+  const priority = slot.style.getPropertyPriority("display");
+  slot.dataset.attentionRedirectorDisplay = priority
+    ? `${value} !${priority}`
+    : value;
+}
+
+function restoreSlotDisplay(slot) {
+  const [value, priority] = (slot.dataset.attentionRedirectorDisplay || "")
+    .split(" !");
+  if (value) {
+    slot.style.setProperty("display", value, priority || "");
+  } else {
+    slot.style.removeProperty("display");
+  }
+}
+
+// A slot can also be inline with nothing of the site's to restore: it took its
+// size from the ad inside it, and the ad is gone. An inline box cannot hold a
+// card, so it becomes an inline-block of the size it was measured at.
+function giveInlineSlotABox(slot, rect) {
+  if (window.getComputedStyle(slot).display !== "inline") {
+    return;
+  }
+
+  slot.style.setProperty("display", "inline-block", "important");
+  if (slot.getBoundingClientRect().width < 1 && rect.width > 0) {
+    slot.style.setProperty("width", `${Math.round(rect.width)}px`);
+    slot.style.setProperty("max-width", "100%");
+  }
 }
 
 function ensureReplacementRootStyles(slot) {
