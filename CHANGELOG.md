@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.0.7 — 2026-12-07
+
+- Fix a replaced slot shrinking to a small grey stub that held only the close
+  button. Undoing the extension's own hiding also removed the page's
+  `display:block` from the standard AdSense `<ins>` element, so the slot
+  measured 0x0. The page's inline display is now put back, and a slot that is
+  still inline keeps the size it was measured at.
+- Leave Proton Mail and Fastmail alone entirely, as Gmail already is: no cards
+  and no request blocking on `mail.proton.me`, `mail.protonmail.com`,
+  `app.fastmail.com` and `app.beta.fastmail.com`.
+- Stop placing cards in Certum's certificate manager, where a notice banner was
+  replaced (#37), and inside ad and seller consoles, where the ads on screen
+  are the user's own campaigns and listings: Instagram ad tools, Facebook Ads
+  Manager, Ad Library and Ad Center, TikTok Studio, Pinterest's business hub,
+  Quora Ads, Etsy's shop manager, eBay Seller Hub, WordPress.com advertising,
+  `/wp-admin` on any site, and further console hosts and ad-tech vendor sites.
+  Network blocking remains active.
+- Refresh the network rules from EasyList. About 11,000 of the 28,800 generated
+  rules had gone stale since September and are replaced with current ones; the
+  packaged total stays at 29,000. Two scripts the old snapshot still allowed,
+  JW Player's Google ad plugin and Yahoo's native-ads loader, are blocked
+  again, following upstream.
+
 ## 1.0.6 — 2026-10-05
 
 - Protect ElevenLabs controls (#33), GDBrowser profiles and icon tools (#32),
