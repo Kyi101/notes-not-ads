@@ -85,6 +85,14 @@ try {
   ]) {
     await assertProductAppBypass(context, serviceWorker, url);
   }
+  for (const url of [
+    "https://mail.proton.me/u/0/inbox",
+    "https://mail.protonmail.com/inbox",
+    "https://app.fastmail.com/mail/Inbox",
+    "https://app.beta.fastmail.com/mail/Inbox"
+  ]) {
+    await assertProductAppBypass(context, serviceWorker, url, { allowNetwork: true });
+  }
   await assertYoutubePruneBehavior(context, serviceWorker);
   await assertClassifiedsGuard(
     context,
@@ -1525,7 +1533,7 @@ async function assertDnrBehavior(context, serviceWorker, fixtureUrl) {
   await waitForEnabledRulesets(serviceWorker, true);
 }
 
-async function assertProductAppBypass(context, serviceWorker, fixtureUrl) {
+async function assertProductAppBypass(context, serviceWorker, fixtureUrl, { allowNetwork = false } = {}) {
   if (!serviceWorker) {
     throw new Error("No extension service worker available for app checks.");
   }
@@ -1539,7 +1547,7 @@ async function assertProductAppBypass(context, serviceWorker, fixtureUrl) {
       body: [
         "<!doctype html>",
         "<meta charset=\"utf-8\">",
-        "<title>LinkedIn My Network fixture</title>",
+        "<title>Protected app fixture</title>",
         "<div id=\"linkedin-static-ad\" class=\"ad-slot\" data-ad-slot=\"network-feed\" style=\"width:300px;height:250px\">Sponsored</div>",
         "<script>",
         "setTimeout(() => {",
@@ -1568,6 +1576,10 @@ async function assertProductAppBypass(context, serviceWorker, fixtureUrl) {
   await page.goto(fixtureUrl);
   await page.waitForTimeout(900);
 
+  // A manual popup rescan must also leave protected app content alone.
+  const tabId = await findFixtureTabId(serviceWorker, fixtureUrl);
+  await sendExtensionMessage(serviceWorker, tabId, { type: "AR_REPLACE_NOW" });
+
   const replacementState = await page.evaluate(() => {
     return {
       slots: document.querySelectorAll(".attention-redirector-slot").length,
@@ -1587,12 +1599,12 @@ async function assertProductAppBypass(context, serviceWorker, fixtureUrl) {
 
   const dnrProbe = await loadDnrProbeScript(page);
   await page.close();
-  if (dnrProbe.loaded) {
+  if (dnrProbe.loaded !== allowNetwork) {
     throw new Error(
-      `${fixtureUrl} DOM bypass also disabled DNR: ${JSON.stringify(dnrProbe)}`
+      `${fixtureUrl} expected network probe ${allowNetwork ? "allowed" : "blocked"}: ${JSON.stringify(dnrProbe)}`
     );
   }
-  console.log(`App protection OK — ${new URL(fixtureUrl).hostname}: controls preserved, network blocking active.`);
+  console.log(`App protection OK — ${new URL(fixtureUrl).hostname}: content preserved, network blocking ${allowNetwork ? "off" : "active"}.`);
 }
 
 async function assertYoutubePruneBehavior(context, serviceWorker) {

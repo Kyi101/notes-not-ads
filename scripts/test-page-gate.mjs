@@ -239,6 +239,15 @@ const CASES = [
   ["https://www.olx.pl/", "off", "OLX Poland shares the frontend"],
 
   // --- Zero-footprint tier: money, credentials, private mail.
+  ["https://mail.proton.me/u/0/inbox", "none", "Proton Mail inbox"],
+  ["https://mail.protonmail.com/inbox", "none", "Proton Mail legacy app"],
+  ["https://app.fastmail.com/mail/Inbox", "none", "Fastmail inbox"],
+  ["https://app.beta.fastmail.com/mail/Inbox", "none", "Fastmail beta inbox"],
+  ["https://child.mail.proton.me/", "none", "mail-app subdomain"],
+  ["https://proton.me/", "full", "Proton marketing site is outside the mail exclusion"],
+  ["https://www.fastmail.com/", "full", "Fastmail marketing site is outside the mail exclusion"],
+  ["https://mail.proton.me.example.net/", "full", "mail-name prefix is not the mail app"],
+  ["https://not-app.fastmail.com/", "full", "mail-name suffix needs a domain boundary"],
   ["https://vault.bitwarden.com/", "none", "Bitwarden vault"],
   ["https://my.1password.com/vaults", "none", "1Password"],
   ["https://schwab.com/accounts", "none", "Brokerage"],
