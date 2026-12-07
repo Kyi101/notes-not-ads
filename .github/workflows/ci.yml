@@ -47,7 +47,9 @@ jobs:
 
   browser:
     name: Extension loads in Chromium
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, where the locked Playwright cannot
+    # install Chromium. Move this together with a Playwright upgrade.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
