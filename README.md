@@ -42,6 +42,9 @@ Both images are unretouched captures of a live page, produced by `npm run build:
 The content script skips sensitive or risky contexts:
 
 - Google Docs, Gmail, Google Drive, Google account pages, Figma, Canva, and Notion
+- Proton Mail (`mail.proton.me`, `mail.protonmail.com`) and Fastmail
+  (`app.fastmail.com`, `app.beta.fastmail.com`), with both page replacement and
+  network blocking disabled on those mail app hosts and their subdomains
 - Known banking/payment-style domains
 - Checkout, cart, billing, payment, login, and password pages
 - Pages with visible password fields

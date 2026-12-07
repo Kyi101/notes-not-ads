@@ -418,6 +418,149 @@
       "why": "Hand-reviewed re-admit. The affiliate widget serves the product picture in an affiliate link rather than an impression, it is image-only, and it is unscoped, so dropping it would blank product images anywhere the widget is used."
     },
     {
+      "id": "private-mail-navigation-mail.proton.me",
+      "url": "https://mail.proton.me/inbox",
+      "type": "main_frame",
+      "initiator": "https://news.example",
+      "expect": "allow",
+      "requiredRuleIds": [
+        "ruleset_1:170"
+      ],
+      "why": "Private mail navigation must establish the packaged allow before the worker or page script runs."
+    },
+    {
+      "id": "private-mail-navigation-mail.protonmail.com",
+      "url": "https://mail.protonmail.com/inbox",
+      "type": "main_frame",
+      "initiator": "https://news.example",
+      "expect": "allow",
+      "requiredRuleIds": [
+        "ruleset_1:170"
+      ],
+      "why": "Private mail navigation must establish the packaged allow before the worker or page script runs."
+    },
+    {
+      "id": "private-mail-navigation-app.fastmail.com",
+      "url": "https://app.fastmail.com/inbox",
+      "type": "main_frame",
+      "initiator": "https://news.example",
+      "expect": "allow",
+      "requiredRuleIds": [
+        "ruleset_1:170"
+      ],
+      "why": "Private mail navigation must establish the packaged allow before the worker or page script runs."
+    },
+    {
+      "id": "private-mail-navigation-app.beta.fastmail.com",
+      "url": "https://app.beta.fastmail.com/inbox",
+      "type": "main_frame",
+      "initiator": "https://news.example",
+      "expect": "allow",
+      "requiredRuleIds": [
+        "ruleset_1:170"
+      ],
+      "why": "Private mail navigation must establish the packaged allow before the worker or page script runs."
+    },
+    {
+      "id": "private-mail-navigation-child.mail.proton.me",
+      "url": "https://child.mail.proton.me/inbox",
+      "type": "main_frame",
+      "initiator": "https://news.example",
+      "expect": "allow",
+      "requiredRuleIds": [
+        "ruleset_1:170"
+      ],
+      "why": "Private mail navigation must establish the packaged allow before the worker or page script runs."
+    },
+    {
+      "id": "no-mail-exemption-proton.me",
+      "url": "https://proton.me/",
+      "type": "main_frame",
+      "initiator": "https://news.example",
+      "expect": "allow",
+      "forbiddenRuleIds": [
+        "ruleset_1:170"
+      ],
+      "why": "Only private mail app hosts gain the navigation exemption; marketing sites, lookalikes and social feeds do not."
+    },
+    {
+      "id": "no-mail-exemption-www.fastmail.com",
+      "url": "https://www.fastmail.com/",
+      "type": "main_frame",
+      "initiator": "https://news.example",
+      "expect": "allow",
+      "forbiddenRuleIds": [
+        "ruleset_1:170"
+      ],
+      "why": "Only private mail app hosts gain the navigation exemption; marketing sites, lookalikes and social feeds do not."
+    },
+    {
+      "id": "no-mail-exemption-mail.proton.me.example.net",
+      "url": "https://mail.proton.me.example.net/",
+      "type": "main_frame",
+      "initiator": "https://news.example",
+      "expect": "allow",
+      "forbiddenRuleIds": [
+        "ruleset_1:170"
+      ],
+      "why": "Only private mail app hosts gain the navigation exemption; marketing sites, lookalikes and social feeds do not."
+    },
+    {
+      "id": "no-mail-exemption-not-app.fastmail.com",
+      "url": "https://not-app.fastmail.com/",
+      "type": "main_frame",
+      "initiator": "https://news.example",
+      "expect": "allow",
+      "forbiddenRuleIds": [
+        "ruleset_1:170"
+      ],
+      "why": "Only private mail app hosts gain the navigation exemption; marketing sites, lookalikes and social feeds do not."
+    },
+    {
+      "id": "no-mail-exemption-x.com",
+      "url": "https://x.com/",
+      "type": "main_frame",
+      "initiator": "https://news.example",
+      "expect": "allow",
+      "forbiddenRuleIds": [
+        "ruleset_1:170"
+      ],
+      "why": "Only private mail app hosts gain the navigation exemption; marketing sites, lookalikes and social feeds do not."
+    },
+    {
+      "id": "no-mail-exemption-twitter.com",
+      "url": "https://twitter.com/",
+      "type": "main_frame",
+      "initiator": "https://news.example",
+      "expect": "allow",
+      "forbiddenRuleIds": [
+        "ruleset_1:170"
+      ],
+      "why": "Only private mail app hosts gain the navigation exemption; marketing sites, lookalikes and social feeds do not."
+    },
+    {
+      "id": "mail-host-resource-on-publisher-mail.proton.me",
+      "url": "https://mail.proton.me/attention-redirector-dnr-probe.js",
+      "type": "script",
+      "initiator": "https://news.example",
+      "expect": "block",
+      "forbiddenRuleIds": [
+        "ruleset_1:170"
+      ],
+      "why": "The mail navigation allow must not exempt resources loaded from a mail host by an ordinary publisher."
+    },
+    {
+      "id": "mail-host-resource-on-publisher-app.fastmail.com",
+      "url": "https://app.fastmail.com/attention-redirector-dnr-probe.js",
+      "type": "script",
+      "initiator": "https://news.example",
+      "expect": "block",
+      "forbiddenRuleIds": [
+        "ruleset_1:170"
+      ],
+      "why": "The mail navigation allow must not exempt resources loaded from a mail host by an ordinary publisher."
+    },
+    {
       "id": "sensitive-path-with-userinfo",
       "url": "https://user@ordinary.example/checkout",
       "type": "main_frame",
