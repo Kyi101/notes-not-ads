@@ -74,6 +74,38 @@
       "why": "Exception rules must be scoped to their initiator, never applied globally."
     },
     {
+      "id": "gts-gpt-withdrawn-publisher",
+      "url": "https://googletagservices.com/tag/js/gpt.js",
+      "type": "script",
+      "initiator": "https://farfeshplus.com",
+      "expect": "block",
+      "why": "EasyList withdrew this publisher from the GPT exception and the reviewed registry was narrowed to match. A publisher that leaves the registry goes back to the default block."
+    },
+    {
+      "id": "reversed-exception-jwplayer-ima-plugin",
+      "url": "https://ssl.p.jwpcdn.com/player/plugins/googima/v/8.8.6/googima.js",
+      "type": "script",
+      "initiator": "https://iheart.com",
+      "expect": "block",
+      "why": "EasyList used to exempt JW Player's Google ad plugin on this site and now blocks it everywhere. A refresh has to drop an exception upstream reversed, not keep allowing it from an old snapshot."
+    },
+    {
+      "id": "reversed-exception-yahoo-native-ads",
+      "url": "https://s.yimg.com/dy/ads/native.js",
+      "type": "script",
+      "initiator": "https://animedao.to",
+      "expect": "block",
+      "why": "Same reversal for Yahoo's native-ads loader: an allow in the September snapshot, a block upstream since."
+    },
+    {
+      "id": "prebid-server-auction-endpoint",
+      "url": "https://bidder.exchange.example/openrtb2/auction?source=web",
+      "type": "xmlhttprequest",
+      "initiator": "https://news.example",
+      "expect": "block",
+      "why": "Prebid Server's auction call, matched by a path pattern with no host so it holds on whatever exchange a publisher uses. Added upstream after the September snapshot."
+    },
+    {
       "id": "vast-tag-rotating-host-a",
       "url": "https://r6.adstag0102.xyz/code/video-steam/?id=99&vast=3&channel1=example.com",
       "type": "xmlhttprequest",
