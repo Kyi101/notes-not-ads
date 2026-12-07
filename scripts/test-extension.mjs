@@ -1196,6 +1196,7 @@ try {
     .locator(".attention-redirector-inspector")
     .getByRole("button", { name: "Manual pick" })
     .click();
+  await waitForLateRail(page);
   await page.locator("#plain-missed-rectangle").scrollIntoViewIfNeeded();
   const manualBox = await page.locator("#plain-missed-rectangle").boundingBox();
   if (!manualBox) {
@@ -2151,6 +2152,19 @@ async function loadExtensionSettings(serviceWorker) {
   });
 }
 
+// The fixture wraps #nested-rail-ad in a 600px rail 700ms after load, which
+// pushes the rest of the sidebar down by 350px. A point measured before that
+// and clicked after it lands on the element above the target: the manual pick
+// then selects #fp-sidebar-widget instead of #plain-missed-rectangle. A check
+// that measures a sidebar element and clicks the measured point can reach that
+// step before the rail arrives, so it has to wait for the rail first. Later
+// clicks on the same page load are already past it.
+async function waitForLateRail(page) {
+  await page
+    .locator("#nested-rail-wrapper")
+    .waitFor({ state: "attached", timeout: 5000 });
+}
+
 async function findInspectorBoxForElement(page, selector) {
   const elementBox = await page.locator(selector).boundingBox();
   if (!elementBox) {
@@ -2402,6 +2416,7 @@ async function assertMissedAdReportFlow(browserContext, serviceWorker, fixtureUr
     }
 
     // Report mode starts in manual pick, so this is a click on the page itself.
+    await waitForLateRail(page);
     await page.locator("#plain-missed-rectangle").scrollIntoViewIfNeeded();
     const box = await page.locator("#plain-missed-rectangle").boundingBox();
     if (!box) {
