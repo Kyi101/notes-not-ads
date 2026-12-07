@@ -172,6 +172,9 @@
     "descript.com",
     // Interactive game profiles and the icon editor (#32).
     "gdbrowser.com",
+    // Certificate management console: CSR creation and activation forms, no
+    // advertising. Its own notice banner was carded (#37).
+    "certmanager.certum.pl",
     // Apple
     "apple.com",
     "icloud.com",
@@ -296,6 +299,51 @@
     "monetize.xandr.com",
     "platform.ironsrc.com",
     "dashboard.unity3d.com",
+    // Consoles found by auditing the platforms after the Instagram ad-tools
+    // report: the same advertiser, seller and creator surfaces, on hosts the
+    // first pass did not name.
+    "accountscenter.facebook.com",
+    "accountscenter.instagram.com",
+    "library.tiktok.com",
+    "analytics.x.com",
+    "analytics.twitter.com",
+    "studio.x.com",
+    "studio.twitter.com",
+    "business.snapchat.com",
+    "sellercentral.amazon.com",
+    "sellercentral-europe.amazon.com",
+    "vendorcentral.amazon.com",
+    "dashboard.twitch.tv",
+    "artists.spotify.com",
+    "biz.yelp.com",
+    "ads.nextdoor.com",
+    // Buying, selling and measuring ads is these vendors' whole product.
+    "thetradedesk.com",
+    "stackadapt.com",
+    "adform.com",
+    "smartly.io",
+    "xandr.com",
+    "magnite.com",
+    "openx.com",
+    "indexexchange.com",
+    "triplelift.com",
+    "sovrn.com",
+    "teads.com",
+    "media.net",
+    "ezoic.com",
+    "mediavine.com",
+    "raptive.com",
+    "buysellads.com",
+    "moloco.com",
+    "appsflyer.com",
+    "adjust.com",
+    "branch.io",
+    "singular.net",
+    // Ad and search research tools, whose reports are other people's ads.
+    "semrush.com",
+    "ahrefs.com",
+    "similarweb.com",
+    "spyfu.com",
     // Classifieds, where the site's own DOM calls the user's listing an ad
     // because that is what a classified ad is. OLX item pages tag the photo
     // gallery, the spec table, the description, the footer bar and the
@@ -324,6 +372,27 @@
     "olx.in",
     "olx.co.za",
     "olx.ba"
+  ];
+
+  // Ad consoles that live on a path of a site whose feed does carry pushed ads,
+  // so the host cannot be listed whole. These are the advertiser's or seller's
+  // own campaigns and listings; the dedicated console hosts are in the list
+  // above. An entry without a domain applies on every host.
+  const DOM_REPLACEMENT_DISABLED_PATHS = [
+    { domain: "instagram.com", path: /^\/ad_tools(\/|$)/i },
+    // Ads Manager, Ad Library (/ads/library), Ad Center, creator dashboard.
+    {
+      domain: "facebook.com",
+      path: /^\/(adsmanager|ads|ad_center|professional_dashboard)(\/|$)/i
+    },
+    { domain: "tiktok.com", path: /^\/(tiktokstudio|business)(\/|$)/i },
+    { domain: "pinterest.com", path: /^\/business(\/|$)/i },
+    { domain: "quora.com", path: /^\/ads(\/|$)/i },
+    { domain: "etsy.com", path: /^\/your\/shops(\/|$)/i },
+    { domain: "ebay.com", path: /^\/sh(\/|$)/i },
+    { domain: "wordpress.com", path: /^\/advertising(\/|$)/i },
+    // WordPress admin on any site: ad-plugin settings are full of ad names.
+    { path: /^\/wp-admin(\/|$)/i }
   ];
 
   // Google on its country domains, where Search and Maps live for most of the
@@ -3949,6 +4018,16 @@
       return false;
     }
 
+    if (
+      DOM_REPLACEMENT_DISABLED_PATHS.some(
+        ({ domain, path }) =>
+          (!domain || isDomainDisabled(location.hostname, [domain])) &&
+          path.test(location.pathname)
+      )
+    ) {
+      return false;
+    }
+
     return !isDomainDisabled(location.hostname, DOM_REPLACEMENT_DISABLED_DOMAINS);
   }
 
@@ -4048,6 +4127,7 @@
     const collapseOversizedCosmetic = canCollapseOversizedDomainCosmetic(element, rect);
 
     ensureReplacementRootStyles(slot);
+    rememberSlotDisplay(slot);
     slot.dataset.attentionRedirectorReplaced = "true";
     slot.dataset.attentionRedirectorWidth = String(Math.round(rect.width));
     slot.dataset.attentionRedirectorHeight = String(Math.round(rect.height));
@@ -4141,7 +4221,7 @@
       return;
     }
 
-    slot.style.removeProperty("display");
+    restoreSlotDisplay(slot);
     slot.style.removeProperty("visibility");
     slot.style.removeProperty("pointer-events");
 
@@ -4155,6 +4235,7 @@
     }
 
     slot.dataset.attentionRedirectorPresentation = "ambient";
+    giveInlineSlotABox(slot, rect);
     const card = buildCard(createCardModel(slot), rect, slot);
     removeReplacementCards(slot);
     if (preservesSiteChildren) {
@@ -4178,9 +4259,52 @@
       return;
     }
 
-    slot.style.removeProperty("display");
+    restoreSlotDisplay(slot);
     slot.style.setProperty("visibility", "hidden", "important");
     slot.style.setProperty("pointer-events", "none", "important");
+  }
+
+  // The slot's inline display is not ours to delete. The standard AdSense snippet
+  // is `<ins class="adsbygoogle" style="display:block">`, and <ins> is inline
+  // without it: width, height and min-height stop applying, the slot measures
+  // 0x0, and the card shrinks to its own padding with the note set zero wide —
+  // a grey stub holding only the close button. Undoing our own hiding therefore
+  // means putting back what the site wrote, not clearing the property.
+  function rememberSlotDisplay(slot) {
+    if (slot.dataset.attentionRedirectorDisplay !== undefined) {
+      return;
+    }
+
+    const value = slot.style.getPropertyValue("display");
+    const priority = slot.style.getPropertyPriority("display");
+    slot.dataset.attentionRedirectorDisplay = priority
+      ? `${value} !${priority}`
+      : value;
+  }
+
+  function restoreSlotDisplay(slot) {
+    const [value, priority] = (slot.dataset.attentionRedirectorDisplay || "")
+      .split(" !");
+    if (value) {
+      slot.style.setProperty("display", value, priority || "");
+    } else {
+      slot.style.removeProperty("display");
+    }
+  }
+
+  // A slot can also be inline with nothing of the site's to restore: it took its
+  // size from the ad inside it, and the ad is gone. An inline box cannot hold a
+  // card, so it becomes an inline-block of the size it was measured at.
+  function giveInlineSlotABox(slot, rect) {
+    if (window.getComputedStyle(slot).display !== "inline") {
+      return;
+    }
+
+    slot.style.setProperty("display", "inline-block", "important");
+    if (slot.getBoundingClientRect().width < 1 && rect.width > 0) {
+      slot.style.setProperty("width", `${Math.round(rect.width)}px`);
+      slot.style.setProperty("max-width", "100%");
+    }
   }
 
   function ensureReplacementRootStyles(slot) {

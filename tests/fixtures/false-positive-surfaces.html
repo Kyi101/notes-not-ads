@@ -4,6 +4,7 @@
 <style>
   .sample { width: 300px; height: 250px; margin: 12px; }
   img { width: 100%; height: 100%; }
+  .leaderboard { width: 728px; height: 90px; }
 </style>
 <!-- GDBrowser renders its icon kit to PNG data URLs. Encoded bytes are not
      network names. These small payloads deliberately contain a matching token. -->
@@ -38,3 +39,10 @@
 <div id="real-embedded-slot" class="sample"><iframe style="width:300px;height:250px" srcdoc="&lt;img src='https://cdn.doubleclick.net/creative.png'&gt;"></iframe></div>
 <div id="real-ad-controls" class="sample ad-slot"><button>Close ad</button><span>Sponsored</span></div>
 <div id="real-empty-slot" class="sample ad"></div>
+
+<!-- Inline slots. <ins> is inline unless the site says otherwise, and the
+     standard AdSense snippet says so in the style attribute. The card has to
+     keep the slot's box in both cases: when the site's display is there to be
+     preserved, and when the slot was only ever as big as the ad inside it. -->
+<div id="real-inline-styled"><ins class="ad-slot leaderboard" style="display:block"></ins></div>
+<div id="real-inline-bare"><ins class="ad-slot"><span style="display:block;width:300px;height:250px"></span></ins></div>

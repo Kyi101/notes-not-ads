@@ -171,6 +171,9 @@ const DOM_REPLACEMENT_DISABLED_DOMAINS = [
   "descript.com",
   // Interactive game profiles and the icon editor (#32).
   "gdbrowser.com",
+  // Certificate management console: CSR creation and activation forms, no
+  // advertising. Its own notice banner was carded (#37).
+  "certmanager.certum.pl",
   // Apple
   "apple.com",
   "icloud.com",
@@ -295,6 +298,51 @@ const DOM_REPLACEMENT_DISABLED_DOMAINS = [
   "monetize.xandr.com",
   "platform.ironsrc.com",
   "dashboard.unity3d.com",
+  // Consoles found by auditing the platforms after the Instagram ad-tools
+  // report: the same advertiser, seller and creator surfaces, on hosts the
+  // first pass did not name.
+  "accountscenter.facebook.com",
+  "accountscenter.instagram.com",
+  "library.tiktok.com",
+  "analytics.x.com",
+  "analytics.twitter.com",
+  "studio.x.com",
+  "studio.twitter.com",
+  "business.snapchat.com",
+  "sellercentral.amazon.com",
+  "sellercentral-europe.amazon.com",
+  "vendorcentral.amazon.com",
+  "dashboard.twitch.tv",
+  "artists.spotify.com",
+  "biz.yelp.com",
+  "ads.nextdoor.com",
+  // Buying, selling and measuring ads is these vendors' whole product.
+  "thetradedesk.com",
+  "stackadapt.com",
+  "adform.com",
+  "smartly.io",
+  "xandr.com",
+  "magnite.com",
+  "openx.com",
+  "indexexchange.com",
+  "triplelift.com",
+  "sovrn.com",
+  "teads.com",
+  "media.net",
+  "ezoic.com",
+  "mediavine.com",
+  "raptive.com",
+  "buysellads.com",
+  "moloco.com",
+  "appsflyer.com",
+  "adjust.com",
+  "branch.io",
+  "singular.net",
+  // Ad and search research tools, whose reports are other people's ads.
+  "semrush.com",
+  "ahrefs.com",
+  "similarweb.com",
+  "spyfu.com",
   // Classifieds, where the site's own DOM calls the user's listing an ad
   // because that is what a classified ad is. OLX item pages tag the photo
   // gallery, the spec table, the description, the footer bar and the
@@ -323,6 +371,27 @@ const DOM_REPLACEMENT_DISABLED_DOMAINS = [
   "olx.in",
   "olx.co.za",
   "olx.ba"
+];
+
+// Ad consoles that live on a path of a site whose feed does carry pushed ads,
+// so the host cannot be listed whole. These are the advertiser's or seller's
+// own campaigns and listings; the dedicated console hosts are in the list
+// above. An entry without a domain applies on every host.
+const DOM_REPLACEMENT_DISABLED_PATHS = [
+  { domain: "instagram.com", path: /^\/ad_tools(\/|$)/i },
+  // Ads Manager, Ad Library (/ads/library), Ad Center, creator dashboard.
+  {
+    domain: "facebook.com",
+    path: /^\/(adsmanager|ads|ad_center|professional_dashboard)(\/|$)/i
+  },
+  { domain: "tiktok.com", path: /^\/(tiktokstudio|business)(\/|$)/i },
+  { domain: "pinterest.com", path: /^\/business(\/|$)/i },
+  { domain: "quora.com", path: /^\/ads(\/|$)/i },
+  { domain: "etsy.com", path: /^\/your\/shops(\/|$)/i },
+  { domain: "ebay.com", path: /^\/sh(\/|$)/i },
+  { domain: "wordpress.com", path: /^\/advertising(\/|$)/i },
+  // WordPress admin on any site: ad-plugin settings are full of ad names.
+  { path: /^\/wp-admin(\/|$)/i }
 ];
 
 // Google on its country domains, where Search and Maps live for most of the

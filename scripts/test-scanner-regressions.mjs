@@ -61,6 +61,22 @@ try {
       assert.equal(await page.locator(`#${id} .attention-redirector-card`).count(), 1);
     });
   }
+  const cardSizes = () => page.evaluate(() => Object.fromEntries(
+    ["real-inline-styled", "real-inline-bare"].map((id) => {
+      const card = document.querySelector(`#${id} .attention-redirector-card`);
+      const body = card?.querySelector(".attention-redirector-card__body");
+      const rect = card?.getBoundingClientRect();
+      return [id, rect ? [Math.round(rect.width), Math.round(rect.height), Math.round(body.getBoundingClientRect().width) > 0] : null];
+    })
+  ));
+  const expectedCardSizes = { "real-inline-styled": [728, 90, true], "real-inline-bare": [300, 250, true] };
+  await check("inline slots keep their box under the card", async () => {
+    assert.deepEqual(await cardSizes(), expectedCardSizes);
+  });
+  await check("inline slots keep their box across a re-render", async () => {
+    await page.evaluate(() => scannerTest.applySettingsToReplacedSlots());
+    assert.deepEqual(await cardSizes(), expectedCardSizes);
+  });
   await page.close();
 
   await check("late notes avoid both existing neighbours without changing them", async () => {

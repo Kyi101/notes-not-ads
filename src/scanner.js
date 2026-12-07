@@ -1213,6 +1213,16 @@ function isDomReplacementAllowed(settings) {
     return false;
   }
 
+  if (
+    DOM_REPLACEMENT_DISABLED_PATHS.some(
+      ({ domain, path }) =>
+        (!domain || isDomainDisabled(location.hostname, [domain])) &&
+        path.test(location.pathname)
+    )
+  ) {
+    return false;
+  }
+
   return !isDomainDisabled(location.hostname, DOM_REPLACEMENT_DISABLED_DOMAINS);
 }
 
